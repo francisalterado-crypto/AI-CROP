@@ -1,0 +1,5 @@
+# WPU BEE-CropToStock AI — local secrets written by the in-app Setup screen
+secrets.local.php
+
+# Local tooling (portable Git, etc.)
+.tools/
