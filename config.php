@@ -18,17 +18,25 @@ function cm_env($key, $default) {
     return ($v === false || $v === '') ? $default : $v;
 }
 
-/** Map retired Gemini 2.0 IDs to current free-tier models (2.0 shut down June 2026). */
+/** Map retired Gemini IDs to the current free-tier chat model. */
 function cm_normalize_gemini_model(string $model): string {
+    static $current = 'gemini-3.6-flash';
     static $retired = [
-        'gemini-2.0-flash'           => 'gemini-2.5-flash',
-        'gemini-2.0-flash-001'       => 'gemini-2.5-flash',
-        'gemini-2.0-flash-lite'      => 'gemini-2.5-flash-lite',
-        'gemini-2.0-flash-lite-001'  => 'gemini-2.5-flash-lite',
+        'gemini-2.0-flash'           => 'gemini-3.6-flash',
+        'gemini-2.0-flash-001'       => 'gemini-3.6-flash',
+        'gemini-2.0-flash-lite'      => 'gemini-3.6-flash',
+        'gemini-2.0-flash-lite-001'  => 'gemini-3.6-flash',
+        'gemini-2.5-flash'           => 'gemini-3.6-flash',
+        'gemini-2.5-flash-001'       => 'gemini-3.6-flash',
+        'gemini-2.5-flash-lite'      => 'gemini-3.6-flash',
+        'gemini-2.5-flash-lite-001'  => 'gemini-3.6-flash',
     ];
     $model = trim($model);
+    if (stripos($model, 'models/') === 0) {
+        $model = substr($model, 7);
+    }
     if ($model === '') {
-        return 'gemini-2.5-flash';
+        return $current;
     }
     return $retired[$model] ?? $model;
 }
@@ -60,10 +68,10 @@ $config = [
     ],
 
     // ---- Google Gemini settings ----
-    // gemini-2.0-flash was retired June 2026 — use 2.5 Flash (vision + free tier).
+    // gemini-2.5-flash is closed to new users — use 3.6 Flash (vision + free tier).
     'gemini' => [
         'api_key' => cm_env('GEMINI_API_KEY', 'PASTE_YOUR_KEY_HERE'),
-        'model'   => cm_env('GEMINI_MODEL', 'gemini-2.5-flash'),
+        'model'   => cm_env('GEMINI_MODEL', 'gemini-3.6-flash'),
     ],
 
     // ---- Voice (Text-to-Speech) ----
@@ -118,7 +126,7 @@ if (!empty($cm_secrets['openai_model']))    $config['openai']['model']   = $cm_s
 if (!empty($cm_secrets['gemini_api_key']))  $config['gemini']['api_key'] = $cm_secrets['gemini_api_key'];
 if (!empty($cm_secrets['gemini_model']))    $config['gemini']['model']   = $cm_secrets['gemini_model'];
 
-$config['gemini']['model'] = cm_normalize_gemini_model($config['gemini']['model'] ?? 'gemini-2.5-flash');
+$config['gemini']['model'] = cm_normalize_gemini_model($config['gemini']['model'] ?? 'gemini-3.6-flash');
 
 // Voice (TTS) settings saved via Setup.
 if (!empty($cm_secrets['gemini_tts_api_key'])) $config['tts']['api_key'] = $cm_secrets['gemini_tts_api_key'];

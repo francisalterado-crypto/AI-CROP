@@ -67,7 +67,7 @@ $ttsChunked = (stripos($ttsKey, 'AIza') === 0) ? '0' : '1';
                         1. Get a key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> (starts with <code>gsk_</code>).
                     </p>
                     <p class="setup-step" data-for="gemini" <?= $provider === 'gemini' ? '' : 'hidden' ?>>
-                        1. Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (starts with <code>AIza</code>). Uses <code>gemini-2.5-flash</code> for chat &amp; photos.
+                        1. Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (starts with <code>AIza</code>). Uses <code>gemini-3.6-flash</code> for chat &amp; photos.
                     </p>
 
                     <label class="setup-label" for="api-key">2. Paste your key here</label>

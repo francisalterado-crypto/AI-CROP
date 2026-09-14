@@ -242,7 +242,10 @@ function cm_gemini_retryable(string $message, int $status = 0): bool {
     if (strpos($m, 'shut down') !== false || strpos($m, 'deprecated') !== false) {
         return true;
     }
-    if (strpos($m, 'gemini-2.0') !== false) {
+    if (strpos($m, 'gemini-2.0') !== false || strpos($m, 'gemini-2.5') !== false) {
+        return true;
+    }
+    if (strpos($m, 'no longer available') !== false) {
         return true;
     }
     return false;
@@ -262,8 +265,8 @@ function cm_fallback_notice(string $geminiError): string {
 
 /** Ordered Gemini models to try (configured first, then free-tier fallbacks). */
 function cm_gemini_model_candidates(array $config): array {
-    $primary = cm_normalize_gemini_model((string) ($config['gemini']['model'] ?? 'gemini-2.5-flash'));
-    $list = [$primary, 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+    $primary = cm_normalize_gemini_model((string) ($config['gemini']['model'] ?? 'gemini-3.6-flash'));
+    $list = [$primary, 'gemini-3.6-flash'];
     return array_values(array_unique(array_filter($list)));
 }
 
@@ -271,8 +274,10 @@ function cm_gemini_model_candidates(array $config): array {
 function cm_friendly_provider_error(string $provider, string $message): string {
     $m = strtolower($message);
     if ($provider === 'gemini') {
-        if (strpos($m, 'gemini-2.0') !== false || (strpos($m, 'quota') !== false && strpos($m, 'limit: 0') !== false)) {
-            return 'Gemini model gemini-2.0-flash was retired (June 2026). Reload this page — the app now uses gemini-2.5-flash. '
+        if (strpos($m, 'gemini-2.0') !== false || strpos($m, 'gemini-2.5') !== false
+            || strpos($m, 'no longer available') !== false
+            || (strpos($m, 'quota') !== false && strpos($m, 'limit: 0') !== false)) {
+            return 'That Gemini model is no longer available to new users. Reload this page — the app now uses gemini-3.6-flash. '
                 . 'If it still fails, create a new key at aistudio.google.com/apikey (starts with AIza).';
         }
         if (strpos($m, 'quota') !== false || strpos($m, '429') !== false) {
